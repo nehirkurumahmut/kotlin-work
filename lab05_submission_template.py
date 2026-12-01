@@ -84,7 +84,7 @@ def generate_table():
       Q, R = gram_schmidt_qr(A)
       error1 = np.linalg.norm(A - Q @ R)
       error2 = np.linalg.norm( Q.T @ Q - np.eye(A.shape[0]))
-      error3 = np.linalg.norm(np.tril(R - np.triu(R)))
+      error3 = np.linalg.norm(np.triu(R - np.triu(R)))
       rows.append(
         {"eps": eps, "error1": error1, "error2": error2, "error3": error3}
        )
