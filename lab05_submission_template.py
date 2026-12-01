@@ -52,10 +52,10 @@ def gram_schmidt_qr(A):
     for j in range(n):
         v =  A[:, j].copy()
         for i in range(j):
-            R[i, j] = np.dot(Q[:, i],A[:, j])
+            R[i, j] = np.dot(Q[:, i], A[:, j])
             v = v - R[i,j] * Q[:, i]
-    R[i, j] = np.linalg.norm(v)
-    Q[:, j] = v / R[j, j]
+        R[j, j] = np.linalg.norm(v)
+        Q[:, j] = v / R[j, j]
 
     # TODO: fill in Q and R
 
@@ -84,7 +84,7 @@ def generate_table():
       Q, R = gram_schmidt_qr(A)
       error1 = np.linalg.norm(A - Q @ R)
       error2 = np.linalg.norm( Q.T @ Q - np.eye(A.shape[0]))
-      error3 = np.linalg.norm(np.tril(R, -1))
+      error3 = np.linalg.norm(np.tril(R - np.triu(R)))
       rows.append(
         {"eps": eps, "error1": error1, "error2": error2, "error3": error3}
        )
